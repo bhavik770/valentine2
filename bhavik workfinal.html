@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        width: 100vw;
+        height: 100vh;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .page {
+        display: none;
+        text-align: center;
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+
+    .active {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        color: red;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh) scale(1); }
+        100% { transform: translateY(-10vh) scale(1.5); }
+    }
+
+    /* Buttons */
+    button {
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    /* Page 1 */
+    #startBtn {
+        background: red;
+        color: white;
+        font-size: 30px;
+        padding: 20px 50px;
+    }
+
+    /* Page 2 */
+    h1 {
+        font-size: clamp(36px, 6vw, 60px);
+        margin-bottom: 40px;
+        color: #ff0055;
+        text-shadow: 2px 2px white;
+        animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    #yesBtn {
+        background: red;
+        color: white;
+        font-size: 26px;
+        padding: 18px 45px;
+        margin-right: 20px;
+        animation: glow 1.5s infinite;
+    }
+
+    @keyframes glow {
+        0% { box-shadow: 0 0 10px red; }
+        50% { box-shadow: 0 0 30px hotpink; }
+        100% { box-shadow: 0 0 10px red; }
+    }
+
+    #noBtn {
+        background: black;
+        color: white;
+        font-size: 18px;
+        padding: 12px 28px;
+        position: absolute;
+    }
+
+    /* Final Page */
+    #loveText {
+        font-size: clamp(40px, 7vw, 80px);
+        color: #ff0033;
+        text-shadow: 3px 3px white;
+        animation: heartbeat 1s infinite;
+    }
+
+    @keyframes heartbeat {
+        0% { transform: scale(1); }
+        25% { transform: scale(1.1); }
+        50% { transform: scale(1); }
+        75% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<script>
+    for (let i = 0; i < 25; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+        heart.style.fontSize = (15 + Math.random() * 30) + "px";
+        document.body.appendChild(heart);
+    }
+</script>
+
+<!-- Page 1 -->
+<div id="page1" class="page active">
+    <button id="startBtn">Click Me ❤️</button>
+</div>
+
+<!-- Page 2 -->
+<div id="page2" class="page">
+    <h1>Will you be my Valentine?</h1>
+    <div>
+        <button id="yesBtn">YES</button>
+        <button id="noBtn">NO</button>
+    </div>
+</div>
+
+<!-- Page 3 -->
+<div id="page3" class="page">
+    <div id="loveText"> Awwww mera Gabba you said yes!!!🥹❤️</div>
+</div>
+
+<!-- Sounds -->
+<audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+<audio id="loveSound" src="https://www.soundjay.com/human/sounds/applause-8.mp3"></audio>
+
+<script>
+    const page1 = document.getElementById("page1");
+    const page2 = document.getElementById("page2");
+    const page3 = document.getElementById("page3");
+    const startBtn = document.getElementById("startBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const clickSound = document.getElementById("clickSound");
+    const loveSound = document.getElementById("loveSound");
+
+    startBtn.onclick = () => {
+        clickSound.play();
+        page1.classList.remove("active");
+        page2.classList.add("active");
+        moveNoButton();
+    };
+
+    yesBtn.onclick = () => {
+        loveSound.play();
+        page2.classList.remove("active");
+        page3.classList.add("active");
+    };
+
+    function moveNoButton() {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 60);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+</script>
+
+</body>
+</html>
